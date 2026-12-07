@@ -50,6 +50,18 @@ Bu proje, görme engelli bireylerin günlük yaşamlarını kolaylaştırmak ama
 | Test | flutter_test, mockito |
 | Grafik / analiz | Python, Matplotlib |
 
+## 🧠 Model ve Eğitim
+
+| | |
+|---|---|
+| Model | YOLOv8n (COCO ön eğitimli ağırlıklardan başlandı) |
+| Eğitim | Google Colab, COCO128 alt kümesi, 20 epoch, 640×640 |
+| Sınıflar | kişi, bisiklet, araba, motosiklet, otobüs |
+| Dönüştürme | TensorFlow Lite (float32, yaklaşık 12,3 MB) |
+| Doğrulama (COCO128) | Precision 0,88 · Recall 0,61 · mAP50 0,73 · mAP50-95 0,58 |
+
+> **Not:** COCO128'de eğitim ve doğrulama aynı 128 görüntüyü kullandığı için bu değerler modelin yeni verideki başarısını göstermez. Bağımsız bir test setinde ölçüm yapılması planlanmaktadır. Cihaz üzerindeki FPS değerleri cihaza bağlıdır; uygulama içindeki FPS göstergesinden okunabilir.
+
 ## 🧩 Proje Yapısı
 
 ```
